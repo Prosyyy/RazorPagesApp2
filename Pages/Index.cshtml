@@ -1,0 +1,689 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Практические задания 1 и 2";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: #2c3e50;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+            .header h1 {
+                font-size: 2.5em;
+                margin-bottom: 10px;
+            }
+
+            .header p {
+                font-size: 1.2em;
+                opacity: 0.9;
+            }
+
+        .tabs {
+            display: flex;
+            background: #34495e;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            background: #34495e;
+            color: white;
+            border: none;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+            .tab:hover {
+                background: #3d566e;
+            }
+
+            .tab.active {
+                background: #3498db;
+                font-weight: bold;
+            }
+
+        .content {
+            padding: 40px;
+            min-height: 500px;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+            .tab-content.active {
+                display: block;
+            }
+
+        /* Стили для вкладки с цитатами */
+        .quote-container {
+            text-align: center;
+            padding: 40px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .quote {
+            font-size: 1.8em;
+            line-height: 1.6;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .author {
+            font-size: 1.3em;
+            color: #7f8c8d;
+            font-weight: bold;
+        }
+
+        .new-quote-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+            .new-quote-btn:hover {
+                background: #2980b9;
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            }
+
+        /* Стили для вкладки с книгами */
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .book-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid #3498db;
+            transition: all 0.3s ease;
+        }
+
+            .book-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            }
+
+        .book-title {
+            font-size: 1.4em;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .book-author {
+            font-size: 1.1em;
+            color: #7f8c8d;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .book-year {
+            background: #3498db;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            font-weight: bold;
+        }
+
+        .search-container {
+            margin-bottom: 30px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1em;
+            border: 2px solid #bdc3c7;
+            border-radius: 25px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+            .search-input:focus {
+                border-color: #3498db;
+                box-shadow: 0 0 10px rgba(52, 152, 219, 0.3);
+            }
+
+        .stats {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #7f8c8d;
+            font-size: 1.1em;
+        }
+
+        @@keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @@media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+
+            .books-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quote {
+                font-size: 1.4em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Практические задания</h1>
+            <p>Веб-приложение для отображения случайных цитат и списка книг</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('quotes')">Цитаты (Задание 1)</button>
+            <button class="tab" onclick="switchTab('books')">Книги (Задание 2)</button>
+        </div>
+
+        <div class="content">
+            <!-- Вкладка с цитатами -->
+            <div id="quotes-tab" class="tab-content active">
+                <div class="quote-container">
+                    <div class="quote" id="quote-text">
+                        Нажмите кнопку, чтобы получить случайную цитату
+                    </div>
+                    <div class="author" id="quote-author"></div>
+                    <button class="new-quote-btn" onclick="getRandomQuote()">
+                        Новая цитата
+                    </button>
+                </div>
+            </div>
+
+            
+            <div id="books-tab" class="tab-content">
+                <div class="stats" id="books-stats">
+                    Всего книг в коллекции: <span id="total-books">0</span>
+                </div>
+                <div class="search-container">
+                    <input type="text" class="search-input" id="book-search"
+                           placeholder="Поиск книг по названию или автору..." onkeyup="filterBooks()">
+                </div>
+                <div class="books-grid" id="books-container">
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        
+        const quotes = [
+            {
+                text: "Единственный способ делать великие дела — это любить то, что ты делаешь.",
+                author: "Стив Джобс"
+            },
+            {
+                text: "Не откладывай на завтра то, что можно сделать послезавтра.",
+                author: "Марк Твен"
+            },
+            {
+                text: "Успех — это способность идти от неудачи к неудаче, не теряя энтузиазма.",
+                author: "Уинстон Черчилль"
+            },
+            {
+                text: "Два самых важных дня в твоей жизни: день, когда ты появился на свет, и день, когда понял, зачем.",
+                author: "Марк Твен"
+            },
+            {
+                text: "Лучше быть уверенным в хорошем результате, чем надеяться на отличный.",
+                author: "Уоррен Баффет"
+            },
+            {
+                text: "Ваше время ограничено, не тратьте его, живя чужой жизнью.",
+                author: "Стив Джобс"
+            },
+            {
+                text: "Сложнее всего начать действовать, все остальное зависит только от упорства.",
+                author: "Амелия Эрхарт"
+            },
+            {
+                text: "Жизнь — это то, что происходит с тобой, пока ты строишь другие планы.",
+                author: "Джон Леннон"
+            },
+            {
+                text: "Будь тем изменением, которое ты хочешь видеть в мире.",
+                author: "Махатма Ганди"
+            },
+            {
+                text: "Мы сами должны стать теми переменами, которые хотим увидеть в мире.",
+                author: "Махатма Ганди"
+            },
+            {
+                text: "Я мыслю, следовательно, я существую.",
+                author: "Рене Декарт"
+            },
+            {
+                text: "Чем больше я узнаю людей, тем больше мне нравятся собаки.",
+                author: "Генрих Гейне"
+            },
+            {
+                text: "Великие умы обсуждают идеи, средние умы обсуждают события, маленькие умы обсуждают людей.",
+                author: "Элеонора Рузвельт"
+            },
+            {
+                text: "Есть только одно благо — знание, и только одно зло — невежество.",
+                author: "Сократ"
+            },
+            {
+                text: "Победа — это еще не все, все — это желание побеждать.",
+                author: "Винс Ломбарди"
+            },
+            {
+                text: "Лучшая месть — огромный успех.",
+                author: "Фрэнк Синатра"
+            },
+            {
+                text: "Не иди впереди меня — я могу не успеть. Не иди позади меня — я могу завести не туда. Просто иди рядом со мной и будь моим другом.",
+                author: "Альбер Камю"
+            },
+            {
+                text: "Когда ты рождаешься, ты плачешь, а мир улыбается. Проживи свою жизнь так, чтобы, умирая, ты улыбался, а мир плакал.",
+                author: "Индийская мудрость"
+            },
+            {
+                text: "Самый большой враг знания — не невежество, а иллюзия знания.",
+                author: "Стивен Хокинг"
+            },
+            {
+                text: "Есть только два способа прожить жизнь. Первый — будто чудес не существует. Второй — будто кругом одни чудеса.",
+                author: "Альберт Эйнштейн"
+            },
+            {
+                text: "Будь собой, все остальные роли уже заняты.",
+                author: "Оскар Уайльд"
+            },
+            {
+                text: "Лучше молчать и казаться дураком, чем заговорить и развеять все сомнения.",
+                author: "Авраам Линкольн"
+            },
+            {
+                text: "Счастье — это не что-то готовое. Оно приходит от ваших собственных действий.",
+                author: "Далай-лама"
+            },
+            {
+                text: "Если вы думаете, что слишком малы, чтобы что-то изменить, попробуйте заснуть с комаром в комнате.",
+                author: "Далай-лама"
+            },
+            {
+                text: "Не позволяйте шуму чужих мнений перебить ваш внутренний голос.",
+                author: "Стив Джобс"
+            },
+            {
+                text: "Будущее принадлежит тем, кто верит в красоту своей мечты.",
+                author: "Элеонора Рузвельт"
+            },
+            {
+                text: "Единственное, что стоит между вами и вашей целью, — это история, которую вы постоянно рассказываете себе, почему вы не можете ее достичь.",
+                author: "Джордан Белфорт"
+            },
+            {
+                text: "Самый большой риск — не рисковать вообще.",
+                author: "Марк Цукерберг"
+            },
+            {
+                text: "Инновации отличают лидера от догоняющего.",
+                author: "Стив Джобс"
+            },
+            {
+                text: "Если что-то и стоит делать, так только то, что принято считать невозможным.",
+                author: "Оскар Уайльд"
+            }
+        ];
+
+        
+        const books = [
+            {
+                title: "Мастер и Маргарита",
+                author: "Михаил Булгаков",
+                year: 1967
+            },
+            {
+                title: "Преступление и наказание",
+                author: "Фёдор Достоевский",
+                year: 1866
+            },
+            {
+                title: "Война и мир",
+                author: "Лев Толстой",
+                year: 1869
+            },
+            {
+                title: "1984",
+                author: "Джордж Оруэлл",
+                year: 1949
+            },
+            {
+                title: "Улисс",
+                author: "Джеймс Джойс",
+                year: 1922
+            },
+            {
+                title: "Лолита",
+                author: "Владимир Набоков",
+                year: 1955
+            },
+            {
+                title: "Шум и ярость",
+                author: "Уильям Фолкнер",
+                year: 1929
+            },
+            {
+                title: "Невыносимая лёгкость бытия",
+                author: "Милан Кундера",
+                year: 1984
+            },
+            {
+                title: "Сто лет одиночества",
+                author: "Габриэль Гарсиа Маркес",
+                year: 1967
+            },
+            {
+                title: "Великий Гэтсби",
+                author: "Фрэнсис Скотт Фицджеральд",
+                year: 1925
+            },
+            {
+                title: "Анна Каренина",
+                author: "Лев Толстой",
+                year: 1877
+            },
+            {
+                title: "Братья Карамазовы",
+                author: "Фёдор Достоевский",
+                year: 1880
+            },
+            {
+                title: "Тихий Дон",
+                author: "Михаил Шолохов",
+                year: 1940
+            },
+            {
+                title: "Доктор Живаго",
+                author: "Борис Пастернак",
+                year: 1957
+            },
+            {
+                title: "Идиот",
+                author: "Фёдор Достоевский",
+                year: 1869
+            },
+            {
+                title: "Отцы и дети",
+                author: "Иван Тургенев",
+                year: 1862
+            },
+            {
+                title: "Герой нашего времени",
+                author: "Михаил Лермонтов",
+                year: 1840
+            },
+            {
+                title: "Мёртвые души",
+                author: "Николай Гоголь",
+                year: 1842
+            },
+            {
+                title: "Евгений Онегин",
+                author: "Александр Пушкин",
+                year: 1833
+            },
+            {
+                title: "Обломов",
+                author: "Иван Гончаров",
+                year: 1859
+            },
+            {
+                title: "Превращение",
+                author: "Франц Кафка",
+                year: 1915
+            },
+            {
+                title: "Процесс",
+                author: "Франц Кафка",
+                year: 1925
+            },
+            {
+                title: "Над пропастью во ржи",
+                author: "Джером Сэлинджер",
+                year: 1951
+            },
+            {
+                title: "Уловка-22",
+                author: "Джозеф Хеллер",
+                year: 1961
+            },
+            {
+                title: "Скотный двор",
+                author: "Джордж Оруэлл",
+                year: 1945
+            },
+            {
+                title: "Фауст",
+                author: "Иоганн Вольфганг Гёте",
+                year: 1808
+            },
+            {
+                title: "Божественная комедия",
+                author: "Данте Алигьери",
+                year: 1320
+            },
+            {
+                title: "Гамлет",
+                author: "Уильям Шекспир",
+                year: 1603
+            },
+            {
+                title: "Ромео и Джульетта",
+                author: "Уильям Шекспир",
+                year: 1597
+            },
+            {
+                title: "Властелин колец",
+                author: "Джон Р. Р. Толкин",
+                year: 1954
+            },
+            {
+                title: "Хоббит",
+                author: "Джон Р. Р. Толкин",
+                year: 1937
+            },
+            {
+                title: "Гарри Поттер и философский камень",
+                author: "Джоан Роулинг",
+                year: 1997
+            },
+            {
+                title: "Убить пересмешника",
+                author: "Харпер Ли",
+                year: 1960
+            },
+            {
+                title: "Гордость и предубеждение",
+                author: "Джейн Остин",
+                year: 1813
+            },
+            {
+                title: "Джейн Эйр",
+                author: "Шарлотта Бронте",
+                year: 1847
+            },
+            {
+                title: "Грозовой перевал",
+                author: "Эмили Бронте",
+                year: 1847
+            },
+            {
+                title: "Моби Дик",
+                author: "Герман Мелвилл",
+                year: 1851
+            },
+            {
+                title: "Приключения Гекльберри Финна",
+                author: "Марк Твен",
+                year: 1884
+            },
+            {
+                title: "Приключения Тома Сойера",
+                author: "Марк Твен",
+                year: 1876
+            },
+            {
+                title: "Алиса в Стране чудес",
+                author: "Льюис Кэрролл",
+                year: 1865
+            }
+        ];
+
+        // Функция для получения случайной цитаты
+        function getRandomQuote() {
+            const randomIndex = Math.floor(Math.random() * quotes.length);
+            const randomQuote = quotes[randomIndex];
+
+            document.getElementById('quote-text').textContent = `"${randomQuote.text}"`;
+            document.getElementById('quote-author').textContent = `— ${randomQuote.author}`;
+
+            // Анимация появления
+            const quoteElement = document.getElementById('quote-text');
+            quoteElement.style.animation = 'none';
+            setTimeout(() => {
+                quoteElement.style.animation = 'fadeIn 0.5s ease-in';
+            }, 10);
+        }
+
+        // Функция для отображения книг
+        function displayBooks(booksToShow = books) {
+            const booksContainer = document.getElementById('books-container');
+            booksContainer.innerHTML = '';
+
+            booksToShow.forEach(book => {
+                const bookCard = document.createElement('div');
+                bookCard.className = 'book-card';
+                bookCard.innerHTML = `
+                    <div class="book-title">${book.title}</div>
+                    <div class="book-author">${book.author}</div>
+                    <div class="book-year">${book.year}</div>
+                `;
+                booksContainer.appendChild(bookCard);
+            });
+
+            // Обновляем статистику
+            document.getElementById('total-books').textContent = books.length;
+            document.getElementById('books-stats').innerHTML = `
+                Всего книг в коллекции: <span id="total-books">${books.length}</span> |
+                Показано: ${booksToShow.length}
+            `;
+        }
+
+        // Функция для фильтрации книг
+        function filterBooks() {
+            const searchTerm = document.getElementById('book-search').value.toLowerCase();
+            const filteredBooks = books.filter(book =>
+                book.title.toLowerCase().includes(searchTerm) ||
+                book.author.toLowerCase().includes(searchTerm)
+            );
+            displayBooks(filteredBooks);
+        }
+
+        // Функция переключения вкладок
+        function switchTab(tabName) {
+            // Скрыть все вкладки
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Убрать активный класс со всех кнопок
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Показать выбранную вкладку
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+
+            // Сделать кнопку активной
+            event.target.classList.add('active');
+
+            // Если переключаемся на вкладку книг и книги еще не загружены
+            if (tabName === 'books' && document.getElementById('books-container').children.length === 0) {
+                displayBooks();
+            }
+        }
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            // Показываем первую цитату при загрузке
+            getRandomQuote();
+        });
+    </script>
+</body>
+</html>
